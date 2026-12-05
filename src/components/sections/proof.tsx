@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { Quote } from "lucide-react";
+import { ArrowUpRight, Quote } from "lucide-react";
 import { Section } from "@/components/ui/section";
-import { clients, stats, team, testimonials } from "@/content/proof";
+import { clients, partners, stats, team, testimonials } from "@/content/proof";
 
 /** Each block renders nothing until real entries are added to src/content/proof.ts. */
 
@@ -21,21 +21,48 @@ export function StatsBand() {
   );
 }
 
-export function ClientStrip() {
-  if (clients.length === 0) return null;
+/** Partners and clients together. Hidden when both lists are empty. */
+export function Partnerships() {
+  if (partners.length === 0 && clients.length === 0) return null;
   return (
-    <section className="section" aria-labelledby="clients">
-      <div className="shell">
-        <h2 id="clients" className="text-center text-base! font-normal text-muted">Organisations we have worked with</h2>
-        <ul data-reveal="stagger" className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
-          {clients.map((c) => (
-            <li key={c.name} className="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0">
-              {c.logo ? <Image src={c.logo} alt={c.name} width={c.width ?? 140} height={c.height ?? 40} className="h-10 w-auto" /> : <span className="font-display text-lg">{c.name}</span>}
-            </li>
-          ))}
-        </ul>
+    <Section eyebrow="Partners and clients" title="Trusted by the organisations we work with" lead="We build long-term relationships with partners and clients who rely on dependable technology.">
+      <div className="grid gap-6 lg:grid-cols-2">
+        {partners.map((p) => (
+          <a key={p.name} data-reveal href={p.url} target="_blank" rel="noopener noreferrer" className="card spotlight group flex flex-col overflow-hidden">
+            {p.logo && (
+              <div className="grid place-items-center bg-[#050b1f] px-8 py-10">
+                <Image src={p.logo.src} alt={`${p.name} logo`} width={p.logo.width} height={p.logo.height} className="h-24 w-auto transition-transform duration-500 group-hover:scale-105" />
+              </div>
+            )}
+            <div className="flex flex-1 flex-col p-7">
+              <p className="font-mono text-xs uppercase tracking-[.2em] text-cyan">Partner</p>
+              <h3 className="mt-2 text-2xl">{p.name}</h3>
+              <p className="mt-3 flex-1 text-muted">{p.description}</p>
+              <span className="mt-5 inline-flex items-center gap-2 text-sm text-cyan">
+                {new URL(p.url).host} <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+            </div>
+          </a>
+        ))}
+        {clients.length > 0 && (
+          <div data-reveal className="card spotlight flex flex-col p-7">
+            <p className="font-mono text-xs uppercase tracking-[.2em] text-cyan">Happy clients</p>
+            <ul className="mt-6 grid flex-1 gap-4 sm:grid-cols-2">
+              {clients.map((c) => (
+                <li key={c.name} className="grid place-items-center rounded-lg border border-line bg-ink/60 p-6 transition-colors duration-300 hover:border-edge">
+                  {c.logo ? (
+                    <Image src={c.logo.src} alt={c.name} width={c.logo.width} height={c.logo.height} className="h-20 w-auto opacity-85 transition-opacity duration-300 hover:opacity-100" />
+                  ) : (
+                    <span className="font-display text-lg">{c.name}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-muted">{clients.map((c) => c.name).join(", ")}</p>
+          </div>
+        )}
       </div>
-    </section>
+    </Section>
   );
 }
 

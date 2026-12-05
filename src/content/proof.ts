@@ -16,8 +16,19 @@ export const stats: { value: string; label: string }[] = [
   // { value: "40+", label: "Systems delivered" },
 ];
 
-export const clients: { name: string; logo?: string; width?: number; height?: number }[] = [
-  // { name: "Example Hospital", logo: "/clients/example.svg", width: 140, height: 40 },
+export type Logo = { src: string; width: number; height: number };
+
+export const partners: { name: string; url: string; description: string; logo?: Logo }[] = [
+  {
+    name: "Sapok Tech",
+    url: "https://sapoktech.xyz",
+    description: "InnovaForge works in partnership with Sapok Tech, a technology company focused on building solutions and empowering futures.",
+    logo: { src: "/partners/sapok-tech-logo.png", width: 1640, height: 560 },
+  },
+];
+
+export const clients: { name: string; url?: string; logo?: Logo }[] = [
+  { name: "Dmarvel Technology", logo: { src: "/clients/dmarvel-technology.png", width: 562, height: 299 } },
 ];
 
 export const testimonials: { quote: string; name: string; role: string; organisation: string }[] = [
