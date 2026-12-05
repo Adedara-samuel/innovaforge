@@ -1,5 +1,6 @@
 import { AlertTriangle, ShieldCheck } from "lucide-react";
 import { Flow } from "@/components/diagrams/flow";
+import { SectorNav } from "@/components/layout/sector-nav";
 import { ContactCta } from "@/components/ui/cta";
 import { PageHero } from "@/components/ui/page-hero";
 import { industries } from "@/content/industries";
@@ -12,13 +13,7 @@ export default function Industries() {
     <>
       <PageHero title="Systems shaped by the sector they serve" lead="We start from how work and records move through your industry, the rules it operates under and the conditions on the ground, then design the technology around that path." />
 
-      <nav aria-label="Sectors" className="sticky top-16 z-30 border-y border-line bg-ink/80 backdrop-blur-xl">
-        <ul className="shell flex gap-1 overflow-x-auto py-2 text-sm whitespace-nowrap">
-          {industries.map((i) => (
-            <li key={i.slug}><a href={`#${i.slug}`} className="block rounded-full px-3.5 py-1.5 text-muted transition-colors hover:bg-panel hover:text-text">{i.name}</a></li>
-          ))}
-        </ul>
-      </nav>
+      <SectorNav label="Sectors" items={industries.map(({ slug, name }) => ({ slug, name }))} />
 
       {industries.map((i, n) => (
         <section key={i.slug} id={i.slug} className="section scroll-mt-32">
