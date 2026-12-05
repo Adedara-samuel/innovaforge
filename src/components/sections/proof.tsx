@@ -11,7 +11,7 @@ export function StatsBand() {
     <section className="border-y border-line bg-panel/40">
       <dl data-reveal="stagger" className="shell grid grid-cols-2 gap-y-10 py-12 md:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className="px-4 text-center">
+          <div key={s.label} className="flex flex-col px-4 text-center">
             <dt className="order-2 mt-2 text-sm text-muted">{s.label}</dt>
             <dd className="font-display text-4xl font-semibold text-gradient md:text-5xl">{s.value}</dd>
           </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { services } from "@/content/services";
-import { nav, site } from "@/lib/site";
+import { nav, secondaryNav, site } from "@/lib/site";
 import { Logo } from "@/components/ui/logo";
 import { ContactDetails } from "@/components/layout/contact-details";
 
@@ -21,7 +21,7 @@ export function Footer() {
         <nav aria-label="Company">
           <h2 className="text-base!">Company</h2>
           <ul className="mt-4 space-y-2 text-sm text-muted">
-            {nav.filter((n) => n.href !== "/services").map((n) => <li key={n.href}><Link className="hover:text-cyan" href={n.href}>{n.label}</Link></li>)}
+            {[...nav.filter((n) => n.href !== "/services" && n.href !== "/"), ...secondaryNav].map((n) => <li key={n.href}><Link className="hover:text-cyan" href={n.href}>{n.label}</Link></li>)}
           </ul>
         </nav>
         <div>

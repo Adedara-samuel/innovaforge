@@ -44,7 +44,7 @@ export default function Home() {
           <div className="hero-in">
             <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-panel/60 px-3.5 py-1.5 text-sm text-muted backdrop-blur">
               <span aria-hidden className="live-dot size-2 rounded-full bg-cyan" />
-              Technology &amp; digital transformation, built in Nigeria
+              Technology &amp; digital transformation{sinceLabel ? ` · ${sinceLabel}` : ", built in Nigeria"}
             </p>
             <h1 className="mt-6">
               <span className="hero-line">Engineering the Future.</span>
@@ -71,6 +71,9 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      <StatsBand />
+      <ClientStrip />
 
       <section className="section" aria-labelledby="intro">
         <div data-reveal className="shell grid gap-8 lg:grid-cols-2 lg:gap-12">

@@ -18,7 +18,14 @@ export const nav = [
   { href: "/services", label: "Services" },
   { href: "/industries", label: "Industries" },
   { href: "/work", label: "Our Work" },
+  { href: "/insights", label: "Insights" },
   { href: "/technology", label: "Technology" },
   { href: "/academy", label: "IT Academy" },
   { href: "/contact", label: "Contact" },
+] as const;
+
+/** Pages linked from the footer but not the main navigation. */
+export const secondaryNav = [
+  { href: "/faq", label: "FAQ" },
+  { href: "/careers", label: "Careers" },
 ] as const;
