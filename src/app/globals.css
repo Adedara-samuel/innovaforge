@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #10123a;
+  --color-panel: #181a4a;
+  --color-raised: #21245b;
+  --color-line: #31356f;
+  --color-text: #f6f7fc;
+  --color-muted: #b4b8d8;
+  --color-blue: #f6ee14;
+  --color-blue-deep: #f6ee14;
+  --color-cyan: #f6ee14;
+  --color-violet: #aeb6ff;
+  --color-danger: #ff9a9a;
+  --color-on-primary: #10123a;
+  --color-primary-hover: #fff75c;
+  --color-edge: #565b9c;
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  /* Alternative palette: set NEXT_PUBLIC_THEME=classic */
+  :root[data-theme="classic"] {
+    --color-ink: #070d1f;
+    --color-panel: #0c1530;
+    --color-raised: #121e40;
+    --color-line: #1f2d54;
+    --color-text: #f2f5fb;
+    --color-muted: #a3b0cd;
+    --color-blue: #3d7bff;
+    --color-blue-deep: #2159e0;
+    --color-cyan: #45d6e4;
+    --color-violet: #9a8cff;
+    --color-on-primary: #fff;
+    --color-primary-hover: #2d68f0;
+    --color-edge: #3a4b7a;
+  }
+  html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { background: var(--color-ink); color: var(--color-text); font-family: var(--font-sans); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-stretch: 112%; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+  h1 { font-size: clamp(2.35rem, 5.2vw, 4.25rem); font-weight: 650; font-stretch: 118%; }
+  h2 { font-size: clamp(1.75rem, 3.2vw, 2.6rem); font-weight: 600; }
+  h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; }
+  ::selection { background: var(--color-blue-deep); color: var(--color-on-primary); }
+}
+
+@layer components {
+  .shell { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .shell { padding-inline: 2rem; } }
+  .section { padding-block: clamp(4.5rem, 9vw, 7.5rem); border-top: 1px solid var(--color-line); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .7rem 1.35rem; border-radius: 8px; font-weight: 550; font-size: .95rem; cursor: pointer; }
+  .btn-primary { background: var(--color-blue-deep); color: var(--color-on-primary); }
+  .btn-primary:hover { background: var(--color-primary-hover); }
+  .btn-secondary { border: 1px solid var(--color-edge); color: var(--color-text); }
+  .btn-secondary:hover { border-color: var(--color-cyan); background: var(--color-panel); }
+  .btn:disabled { opacity: .65; cursor: wait; }
+  .link { color: var(--color-cyan); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--color-cyan) 40%, transparent); }
+  .link:hover { text-decoration-color: currentColor; }
+  .blueprint { background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 70% 80% at 70% 30%, #000 0%, transparent 75%); opacity: .45; }
+  .field { width: 100%; min-height: 2.9rem; border-radius: 8px; border: 1px solid var(--color-edge); background: var(--color-ink); padding: .65rem .8rem; color: var(--color-text); transition: border-color .2s, box-shadow .2s; }
+  .field:hover { border-color: color-mix(in srgb, var(--color-cyan) 45%, var(--color-edge)); }
+  .field:focus { border-color: var(--color-cyan); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-cyan) 30%, transparent); outline: none; }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); }
+}
+
+/* ───────────────────────── Motion ─────────────────────────
+   Everything below is decorative. Content is fully visible without JS,
+   and prefers-reduced-motion switches all of it off (bottom of file). */
+
+:root {
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+}
+
+@keyframes flow { to { stroke-dashoffset: -48; } }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(28px); filter: blur(6px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes shimmer { to { background-position: 200% center; } }
+@keyframes drift-a { 50% { transform: translate3d(8%, 6%, 0) scale(1.15); } }
+@keyframes drift-b { 50% { transform: translate3d(-10%, -4%, 0) scale(.9); } }
+@keyframes grid-pan { to { background-position: 64px 64px; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes node-glow { 0%, 70%, 100% { opacity: 0; } 35% { opacity: .9; } }
+@keyframes pulse-dot { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-cyan) 55%, transparent); } 50% { box-shadow: 0 0 0 6px transparent; } }
+@keyframes slide-in-right { from { transform: translateX(100%); } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes fade-out { to { opacity: 0; transform: translateY(-8px); } }
+
+@layer components {
+.flow { stroke-dasharray: 4 8; animation: flow 2.4s linear infinite; }
+.page-enter { animation: enter .35s ease-out; }
+.menu-in { animation: menu-in .3s var(--ease-out); }
+.node-glow { opacity: 0; animation: node-glow 4.8s ease-in-out infinite; }
+
+/* Scroll reveal. Hidden states apply only after MotionProvider has marked
+   on-screen elements as visible, so nothing flashes and nothing stays hidden without JS. */
+[data-reveal] { transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), filter .9s var(--ease-out); }
+[data-reveal="stagger"] > * { transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+html[data-motion] [data-reveal]:not([data-reveal="stagger"]):not(.is-in) { opacity: 0; transform: translateY(32px); filter: blur(4px); }
+html[data-motion] [data-reveal="stagger"]:not(.is-in) > * { opacity: 0; transform: translateY(24px); }
+
+/* Hero entrance on load */
+.hero-in > * { animation: rise-in 1s var(--ease-out) both; }
+.hero-in > :nth-child(2) { animation-delay: .12s; }
+.hero-in > :nth-child(3) { animation-delay: .24s; }
+.hero-in > :nth-child(4) { animation-delay: .36s; }
+.hero-line { display: block; animation: rise-in 1s var(--ease-out) both; }
+.hero-line + .hero-line { animation-delay: .1s; }
+.hero-art { animation: fade-in 1.4s .3s ease-out both; }
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-cyan) 0%, var(--color-violet) 45%, var(--color-cyan) 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* Ambient hero glow */
+.aurora { position: absolute; inset: -20% -10% auto; height: 120%; pointer-events: none; filter: blur(70px); opacity: .55; }
+.aurora::before, .aurora::after { content: ""; position: absolute; border-radius: 50%; will-change: transform; }
+.aurora::before { width: 42vw; height: 42vw; right: 8%; top: 5%; background: radial-gradient(circle, color-mix(in srgb, var(--color-violet) 55%, transparent), transparent 70%); animation: drift-a 18s ease-in-out infinite; }
+.aurora::after { width: 34vw; height: 34vw; left: -4%; top: 30%; background: radial-gradient(circle, color-mix(in srgb, var(--color-cyan) 28%, transparent), transparent 70%); animation: drift-b 22s ease-in-out infinite; }
+.blueprint-pan { animation: grid-pan 12s linear infinite; }
+
+/* Buttons */
+.btn { position: relative; overflow: hidden; isolation: isolate; transition: background-color .2s, border-color .2s, transform .25s var(--ease-out), box-shadow .25s; }
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn:active:not(:disabled) { transform: translateY(0) scale(.98); }
+.btn-primary:hover:not(:disabled) { box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--color-blue-deep) 70%, transparent); }
+.btn-primary::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .45) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s var(--ease-out); }
+.btn-primary:hover::after { transform: translateX(120%); }
+.btn .arrow { transition: transform .25s var(--ease-out); }
+.btn:hover .arrow, .group:hover .arrow { transform: translateX(4px); }
+
+/* Cards with a pointer-following spotlight (MotionProvider sets --mx/--my) */
+.card { position: relative; border-radius: .75rem; background: var(--color-panel); border: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); transition: transform .4s var(--ease-out), border-color .3s, box-shadow .4s var(--ease-out); }
+.card:hover { transform: translateY(-4px); border-color: var(--color-edge); box-shadow: 0 24px 48px -24px rgb(0 0 0 / .6); }
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-cyan) 12%, transparent), transparent 60%); }
+.spotlight:hover::before { opacity: 1; }
+
+/* Infinite marquee */
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.live-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
+
+/* Header progress bar (scroll-driven, where supported) */
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { display: block; transform-origin: 0 50%; animation: grow-x linear both; animation-timeline: scroll(root); }
+}
+
+/* Mobile menu */
+dialog.drawer[open] { animation: slide-in-right .45s var(--ease-out); }
+dialog.drawer[open]::backdrop { animation: fade-in .3s ease-out; }
+}
+
+/* Route transitions (React <ViewTransition> in app/template.tsx) */
+::view-transition { pointer-events: none; }
+::view-transition-old(.page) { animation: 160ms ease-in both fade-out; }
+::view-transition-new(.page) { animation: 420ms var(--ease-out) 100ms both rise-in; }
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html[data-motion] [data-reveal], html[data-motion] [data-reveal] > * { opacity: 1 !important; transform: none !important; filter: none !important; }
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+}
