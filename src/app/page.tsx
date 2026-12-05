@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
+import { ClientStrip, StatsBand, Testimonials } from "@/components/sections/proof";
+import { faqGroups } from "@/content/faq";
+import { insights } from "@/content/insights";
+import { sinceLabel } from "@/content/proof";
 import { SystemDiagram } from "@/components/diagrams/system-diagram";
 import { Approach } from "@/components/sections/approach";
 import { DetailList } from "@/components/sections/detail-list";
@@ -27,6 +31,13 @@ const divisions = [
 ];
 
 const stack = technology.flatMap((t) => t.items);
+
+const homeFaq = [
+  "How does an engagement start?",
+  "How do you price projects?",
+  "Who owns the software you build?",
+  "What happens after go-live?",
+];
 
 const solutions = [
   { title: "Hospital information platform", text: "Registration, clinical records, laboratory, radiology and billing connected through HL7 and FHIR.", href: "/services/healthcare-technology" },
@@ -157,6 +168,38 @@ export default function Home() {
 
       <Section title="Why organisations choose InnovaForge">
         <DetailList items={reasons} />
+      </Section>
+
+      <Testimonials />
+
+      <Section eyebrow="Insights" title="Practical guidance from our practice" lead="How we think about integration, data protection, modernisation and delivery.">
+        <ul data-reveal="stagger" className="grid gap-6 md:grid-cols-3">
+          {insights.slice(0, 3).map((i) => (
+            <li key={i.slug}>
+              <Link href={`/insights/${i.slug}`} className="card spotlight group flex h-full flex-col p-7">
+                <span className="font-mono text-xs uppercase tracking-[.2em] text-cyan">{i.category}</span>
+                <h3 className="mt-4 text-xl transition-colors group-hover:text-cyan">{i.title}</h3>
+                <p className="mt-3 flex-1 text-sm text-muted">{i.summary}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm text-cyan">Read the guide <ArrowRight aria-hidden className="arrow size-4" /></span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10"><Link href="/insights" className="link">All insights</Link></p>
+      </Section>
+
+      <Section eyebrow="FAQ" title="Questions clients ask first">
+        <div data-reveal className="divide-y divide-line border-y border-line">
+          {faqGroups.flatMap((g) => g.items).filter((f) => homeFaq.includes(f.q)).map((f) => (
+            <details key={f.q} className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium transition-colors hover:text-cyan">
+                {f.q}<Plus aria-hidden className="size-5 shrink-0 text-cyan transition-transform duration-300 group-open:rotate-45" />
+              </summary>
+              <p className="menu-in max-w-3xl pb-6 text-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+        <p className="mt-10"><Link href="/faq" className="link">See all questions</Link></p>
       </Section>
 
       <ContactCta />

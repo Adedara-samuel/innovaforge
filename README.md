@@ -25,12 +25,18 @@ Next.js (App Router), TypeScript, Tailwind CSS, React Hook Form, Zod, Lucide.
 | Technology | `src/content/technology.ts` |
 | Values, approach, reasons | `src/content/company.ts` |
 | Case studies | `src/content/projects.ts` (screenshots in `public/projects/`) |
+| Solution blueprints | `src/content/blueprints.ts` |
+| Insights articles | `src/content/insights.ts` |
+| FAQ | `src/content/faq.ts` |
+| Founding year, stats, clients, testimonials, team | `src/content/proof.ts` (each section stays hidden until filled with real, approved entries) |
 | Form options and budget bands | `src/lib/contact-schema.ts` |
 | Colours, type | `src/app/globals.css` (`NEXT_PUBLIC_THEME=classic` for blue/cyan) |
 | Logo | `public/logo.svg`, `public/icon.svg`, `src/app/icon.svg`, `apple-icon.png` |
 
 ## Check before launch
 - Confirm the company story (About), solution descriptions, academy tracks and delivery formats, and budget bands.
+- Confirm the commercial answers in `src/content/faq.ts` and the commitments on the About page match your contracts.
+- Fill `src/content/proof.ts` with your real founding year, evidenced figures, and client names and testimonials you have written permission to publish.
 - Have the privacy notice reviewed.
 - Supply verified contact details.
 - Send a real test enquiry after configuring email.

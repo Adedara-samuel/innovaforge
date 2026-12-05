@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import { blueprints } from "@/content/blueprints";
 import { ContactCta } from "@/components/ui/cta";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section } from "@/components/ui/section";
@@ -36,6 +38,26 @@ export default function Work() {
           <Link href="/contact" className="btn btn-primary mt-8">Discuss your project</Link>
         </Section>
       )}
+      <Section eyebrow="Solution blueprints" title="How we approach common problems" lead="Reference designs for systems we engineer. They show our approach and capability; they are not descriptions of completed client engagements.">
+        <ul data-reveal="stagger" className="grid gap-6 lg:grid-cols-2">
+          {blueprints.map((b) => (
+            <li key={b.title} className="card spotlight flex flex-col p-7 md:p-8">
+              <p className="font-mono text-xs uppercase tracking-[.2em] text-cyan">{b.sector}</p>
+              <h3 className="mt-3 text-2xl">{b.title}</h3>
+              <p className="mt-3 text-muted"><span className="text-text">The problem:</span> {b.problem}</p>
+              <ul className="mt-5 flex-1 space-y-2.5 text-sm text-muted">
+                {b.approach.map((a) => <li key={a} className="flex gap-3"><Check aria-hidden className="mt-0.5 size-4 shrink-0 text-cyan" />{a}</li>)}
+              </ul>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+                <ul className="flex flex-wrap gap-1.5">
+                  {b.stack.map((s) => <li key={s} className="rounded-md border border-line px-2.5 py-1 text-xs">{s}</li>)}
+                </ul>
+                <Link href={b.href} className="link group inline-flex items-center gap-1.5 text-sm">Related service <ArrowRight aria-hidden className="arrow size-4" /></Link>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
       <Section title="What each case study records">
         <dl data-reveal="stagger" className="grid gap-x-10 sm:grid-cols-2">
           {record.map((r) => (
