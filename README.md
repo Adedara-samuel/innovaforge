@@ -12,8 +12,8 @@ Next.js (App Router), TypeScript, Tailwind CSS, React Hook Form, Zod, Lucide.
 1. Push this folder to a Git repository and import it in Vercel (framework: Next.js, no extra settings).
 2. Add the variables from `.env.example` under Settings → Environment Variables, then redeploy
    (`NEXT_PUBLIC_*` values are fixed at build time).
-3. Add `sapoktech.xyz` under Settings → Domains and set the DNS records Vercel shows.
-4. In Resend, verify `sapoktech.xyz` before using it as the sender.
+3. Add `innovaforgetechnologies.com` under Settings → Domains and set the DNS records Vercel shows.
+4. In Resend, verify `innovaforgetechnologies.com` before using it as the sender.
 5. Recommended: add a Vercel Firewall rate-limit rule for `/api/contact`.
 
 ## Edit content

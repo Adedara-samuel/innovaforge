@@ -5,7 +5,7 @@ export const site = {
   motto: "Transforming Ideas into Digital Realities.",
   description:
     "Nigerian technology and digital transformation company engineering software, enterprise systems, cloud infrastructure and integrations.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://sapoktech.xyz").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://innovaforgetechnologies.com").replace(/\/$/, ""),
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
   address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS || "",
