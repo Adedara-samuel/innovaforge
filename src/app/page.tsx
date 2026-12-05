@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Plus } from "lucide-react";
-import { ClientStrip, StatsBand, Testimonials } from "@/components/sections/proof";
+import { Partnerships, StatsBand, Testimonials } from "@/components/sections/proof";
 import { faqGroups } from "@/content/faq";
 import { insights } from "@/content/insights";
 import { sinceLabel } from "@/content/proof";
@@ -84,7 +84,6 @@ export default function Home() {
       </div>
 
       <StatsBand />
-      <ClientStrip />
 
       <section className="section" aria-labelledby="intro">
         <div data-reveal className="shell grid gap-8 lg:grid-cols-2 lg:gap-12">
@@ -96,6 +95,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Partnerships />
 
       <Section title="Core capabilities" lead="Eight divisions that can be engaged individually or combined into one delivery programme.">
         <ServiceGrid />

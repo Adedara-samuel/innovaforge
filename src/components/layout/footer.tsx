@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { services } from "@/content/services";
 import { nav, secondaryNav, site } from "@/lib/site";
+import { partners } from "@/content/proof";
 import { Logo } from "@/components/ui/logo";
 import { ContactDetails } from "@/components/layout/contact-details";
 
@@ -31,6 +32,9 @@ export function Footer() {
       </div>
       <div className="shell flex flex-col gap-2 border-t border-line py-6 text-sm text-muted sm:flex-row sm:justify-between">
         <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+        {partners.map((p) => (
+          <p key={p.name}>In partnership with <a href={p.url} target="_blank" rel="noopener noreferrer" className="link">{p.name}</a></p>
+        ))}
         <Link href="/privacy" className="hover:text-cyan">Privacy notice</Link>
       </div>
     </footer>

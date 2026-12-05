@@ -5,7 +5,7 @@ import { PageHero } from "@/components/ui/page-hero";
 import { Section } from "@/components/ui/section";
 import { values } from "@/content/company";
 import { pageMetadata } from "@/lib/seo";
-import { Team } from "@/components/sections/proof";
+import { Partnerships, Team } from "@/components/sections/proof";
 
 const commitments = [
   { title: "You own what we build", detail: "Source code, infrastructure definitions and documentation are handed over to you." },
@@ -47,6 +47,7 @@ export default function About() {
         <Approach />
       </Section>
       <Team />
+      <Partnerships />
       <Section title="What we stand behind" lead="Commitments that apply to every engagement, whatever its size.">
         <DetailList items={commitments} />
       </Section>
